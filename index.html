@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menjaga Lingkungan di Sekitar Madrasah</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #2e7d32;
+            --light-green: #66bb6a;
+            --soft-green: #e8f5e9;
+            --sky-blue: #4fc3f7;
+            --dark-text: #1b3a24;
+            --body-text: #334e3b;
+            --white: #ffffff;
+            --accent-yellow: #fdd835;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f4fbf6;
+            color: var(--body-text);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-text);
+        }
+
+        /* Navbar */
+        header {
+            background: linear-gradient(135deg, var(--primary-green), #388e3c);
+            color: var(--white);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(180deg, #b3e5fc 0%, #e8f5e9 100%);
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--primary-green);
+            color: var(--white);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto 25px;
+            font-size: 1.1rem;
+            color: var(--dark-text);
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--primary-green);
+            color: var(--white);
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: #1b5e20;
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        /* Poster & Intro Grid */
+        .poster-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            align-items: start;
+            background: var(--white);
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(46, 125, 50, 0.08);
+            margin-bottom: 60px;
+        }
+
+        .poster-frame {
+            background: var(--soft-green);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px dashed var(--light-green);
+        }
+
+        .poster-frame img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            display: block;
+        }
+
+        .poster-caption {
+            font-size: 0.85rem;
+            color: #556b5a;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* Article Styling */
+        .article-content h2 {
+            font-size: 1.8rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            border-left: 5px solid var(--light-green);
+            padding-left: 15px;
+        }
+
+        .article-content p {
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .quote-box {
+            background-color: var(--soft-green);
+            border-left: 4px solid var(--primary-green);
+            padding: 18px 22px;
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        /* Section Titles */
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: #526e58;
+        }
+
+        /* 4 Reasons Grid */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .reason-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            border-top: 5px solid var(--primary-green);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .reason-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: var(--soft-green);
+            color: var(--primary-green);
+            font-weight: 800;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+
+        .reason-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+        }
+
+        /* 5 Action Steps */
+        .actions-section {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(46, 125, 50, 0.08);
+            margin-bottom: 60px;
+        }
+
+        .action-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 25px;
+        }
+
+        .action-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            background: #f9fdf9;
+            padding: 18px 22px;
+            border-radius: 10px;
+            border: 1px solid #dcedc8;
+        }
+
+        .action-badge {
+            background: var(--primary-green);
+            color: var(--white);
+            font-weight: 700;
+            min-width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .action-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+            color: var(--primary-green);
+        }
+
+        /* Recycle 5 Plastic Items */
+        .recycle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .recycle-card {
+            background: linear-gradient(180deg, #66bb6a 0%, #2e7d32 100%);
+            color: var(--white);
+            padding: 25px 20px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 6px 16px rgba(46, 125, 50, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .recycle-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .recycle-icon {
+            font-size: 2.5rem;
+            background: rgba(255,255,255,0.2);
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+        }
+
+        .recycle-card h3 {
+            color: var(--accent-yellow);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .recycle-card p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #f1f8e9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-text);
+            color: #c8e6c9;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .poster-showcase {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <header>
+        <div class="logo">🌿 Peduli Madrasah</div>
+        <nav>
+            <a href="#artikel">Artikel Utama</a>
+            <a href="#alasan">Mengapa Penting?</a>
+            <a href="#aksi">5 Langkah Nyata</a>
+            <a href="#daur-ulang">Kreasi Plastik</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <span class="hero-badge">Kampanye Kebersihan & Kelestarian Lingkungan</span>
+        <h1>MENJAGA LINGKUNGAN DI SEKITAR MADRASAH</h1>
+        <p>Lingkungan yang bersih dan hijau adalah kunci utama terciptanya proses belajar mengajar yang nyaman, sehat, dan penuh keberkahan bagi seluruh warga madrasah.</p>
+        <a href="#artikel" class="btn-primary">Baca Artikel Lengkap</a>
+    </section>
+
+    <div class="container">
+
+        <!-- Bagian Poster & Pembuka Artikel -->
+        <section id="artikel" class="poster-showcase">
+            <div class="poster-frame">
+                <!-- Pastikan nama file gambar sesuai dengan file poster Anda -->
+                <img src="Hijau dan Biru Ilustrasi Ajakan Menjaga Kebersihan Poster.jpg" alt="Poster Menjaga Lingkungan di Sekitar Madrasah">
+                <p class="poster-caption">Poster Kampanye: Menjaga Lingkungan di Sekitar Madrasah</p>
+            </div>
+
+            <article class="article-content">
+                <h2>Mewujudkan Madrasah Bersih, Sehat, dan Nyaman untuk Belajar</h2>
+                <p>
+                    Madrasah bukan sekadar tempat untuk menuntut ilmu pengetahuan dan agama, melainkan juga rumah kedua bagi para siswa, guru, dan seluruh staf pengajar. Sebagaimana pesan dalam poster kampanye lingkungan di samping, menjaga kebersihan dan kelestarian lingkungan di sekitar madrasah merupakan tanggung jawab bersama yang harus diterapkan dalam kehidupan sehari-hari.
+                </p>
+                <p>
+                    Dalam ajaran Islam, kebersihan adalah sebagian dari iman. Ketika halaman madrasah bebas dari sampah berserakan, ruang kelas tertata rapi, dan pepohonan tumbuh rindang, semangat belajar pun akan meningkat secara alami. Sebaliknya, lingkungan yang kotor dan penuh limbah plastik dapat mengganggu konsentrasi belajar sekaligus menjadi sarang penyakit.
+                </p>
+                <div class="quote-box">
+                    "Mulai dari langkah kecil seperti membuang sampah pada tempatnya dan mengurangi plastik sekali pakai, kita turut menjaga masa depan bumi dan kenyamanan madrasah tercinta."
+                </div>
+                <p>
+                    Melalui gerakan sadar lingkungan ini, seluruh warga madrasah diajak untuk tidak hanya menjaga kebersihan fisik, tetapi juga menumbuhkan karakter peduli serta kreativitas dalam mengolah barang bekas menjadi benda yang lebih bermanfaat.
+                </p>
+            </article>
+        </section>
+
+        <!-- Bagian 1: Mengapa Harus Menjaga Lingkungan Madrasah -->
+        <section id="alasan">
+            <div class="section-header">
+                <h2>Mengapa Harus Menjaga Lingkungan Madrasah?</h2>
+                <p>Empat manfaat utama yang akan dirasakan secara langsung oleh seluruh warga madrasah apabila kebersihan lingkungan selalu terjaga.</p>
+            </div>
+
+            <div class="reasons-grid">
+                <div class="reason-card">
+                    <div class="reason-num">1</div>
+                    <h3>Menciptakan Suasana Belajar yang Nyaman</h3>
+                    <p>Ruang kelas dan halaman yang bersih, sejuk, serta tertata rapi membuat siswa lebih fokus, betah, dan bersemangat saat menerima pelajaran.</p>
+                </div>
+
+                <div class="reason-card">
+                    <div class="reason-num">2</div>
+                    <h3>Menjaga Kesehatan Warga Madrasah</h3>
+                    <p>Lingkungan bebas sampah mencegah berkembangbiaknya nyamuk, lalat, dan kuman penyebab penyakit sehingga siswa dan guru tetap sehat.</p>
+                </div>
+
+                <div class="reason-card">
+                    <div class="reason-num">3</div>
+                    <h3>Mencegah Pencemaran Lingkungan</h3>
+                    <p>Pengelolaan sampah yang baik mencegah penyumbatan saluran air, pencemaran tanah, serta polusi udara di area sekitar madrasah.</p>
+                </div>
+
+                <div class="reason-card">
+                    <div class="reason-num">4</div>
+                    <h3>Menumbuhkan Rasa Tanggung Jawab</h3>
+                    <p>Membiasakan diri merawat lingkungan melatih kedisiplinan, kepedulian sosial, dan rasa memiliki terhadap fasilitas madrasah.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 2: 5 Langkah Menjaga Lingkungan -->
+        <section id="aksi" class="actions-section">
+            <div class="section-header">
+                <h2>5 Langkah Nyata Menjaga Lingkungan di Sekitar Madrasah</h2>
+                <p>Lakukan kebiasaan positif berikut ini setiap hari demi mewujudkan madrasah yang asri dan lestari.</p>
+            </div>
+
+            <div class="action-list">
+                <div class="action-item">
+                    <div class="action-badge">1</div>
+                    <div class="action-text">
+                        <h4>Membuang Sampah pada Tempatnya</h4>
+                        <p>Pastikan selalu membuang sampah ke tempat sampah yang telah disediakan dan pilah antara sampah organik dan anorganik.</p>
+                    </div>
+                </div>
+
+                <div class="action-item">
+                    <div class="action-badge">2</div>
+                    <div class="action-text">
+                        <h4>Merawat Tanaman di Lingkungan Madrasah</h4>
+                        <p>Siram tanaman secara rutin, bersihkan rumput liar, dan hindari menginjak atau merusak taman yang ada di area madrasah.</p>
+                    </div>
+                </div>
+
+                <div class="action-item">
+                    <div class="action-badge">3</div>
+                    <div class="action-text">
+                        <h4>Mengurangi Penggunaan Plastik Sekali Pakai</h4>
+                        <p>Biasakan membawa botol minum (tumbler) dan kotak bekal sendiri dari rumah untuk menekan timbulan sampah plastik di kantin.</p>
+                    </div>
+                </div>
+
+                <div class="action-item">
+                    <div class="action-badge">4</div>
+                    <div class="action-text">
+                        <h4>Melakukan Penghijauan di Lingkungan Sekitar Madrasah</h4>
+                        <p>Tanam pohon peneduh atau tanaman hias di pot-pot sekitar kelas agar udara madrasah terasa lebih segar dan sejuk.</p>
+                    </div>
+                </div>
+
+                <div class="action-item">
+                    <div class="action-badge">5</div>
+                    <div class="action-text">
+                        <h4>Menjaga Semua Fasilitas yang Ada di Madrasah</h4>
+                        <p>Gunakan meja, kursi, dinding kelas, toilet, dan sarana ibadah dengan bijak tanpa mencoret-coret atau merusaknya.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 3: Ide Daur Ulang Sampah Plastik -->
+        <section id="daur-ulang">
+            <div class="section-header">
+                <h2>Ide Kreatif Pemanfaatan Barang Bekas Plastik</h2>
+                <p>Jangan langsung dibuang! Sampah plastik di sekitar madrasah dapat disulap menjadi barang berguna dan bernilai seni.</p>
+            </div>
+
+            <div class="recycle-grid">
+                <div class="recycle-card">
+                    <div class="recycle-icon">🧴</div>
+                    <h3>BOTOL PLASTIK</h3>
+                    <p>Botol minuman bisa diubah menjadi pot tanaman hias gantung atau tempat pensil kreatif untuk meja belajar.</p>
+                </div>
+
+                <div class="recycle-card">
+                    <div class="recycle-icon">🛍️</div>
+                    <h3>KANTONG PLASTIK</h3>
+                    <p>Kantong belanja bekas dapat dianyam atau dijadikan bahan kerajinan tangan seperti dompet maupun tas kecil.</p>
+                </div>
+
+                <div class="recycle-card">
+                    <div class="recycle-icon">🥡</div>
+                    <h3>KONTAINER MAKANAN</h3>
+                    <p>Gunakan kontainer bekas yang sudah dicuci bersih untuk menyimpan barang kecil, alat tulis, dan dekorasi kelas.</p>
+                </div>
+
+                <div class="recycle-card">
+                    <div class="recycle-icon">🥤</div>
+                    <h3>SEDOTAN PLASTIK</h3>
+                    <p>Dengan sedikit kreativitas, sedotan plastik warna-warni dapat dirangkai menjadi dekorasi dinding atau tirai yang unik.</p>
+                </div>
+
+                <div class="recycle-card">
+                    <div class="recycle-icon">🧩</div>
+                    <h3>MAINAN PLASTIK</h3>
+                    <p>Potong dan manfaatkan potongan mainan plastik bekas yang sudah rusak untuk karya seni mozaik atau dekorasi rumah.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Gerakan Peduli Lingkungan Madrasah</strong> &copy; 2026. Mari jaga kebersihan mulai dari diri sendiri.</p>
+    </footer>
+
+</body>
+</html>
